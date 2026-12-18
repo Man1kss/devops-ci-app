@@ -1,0 +1,23 @@
+---
+- name: Configure CI virtual host
+  ansible.builtin.template:
+    src: devops-ci-app.conf.j2
+    dest: /etc/nginx/sites-available/devops-ci-app
+    mode: "0644"
+    owner: root
+    group: root
+  notify: Reload nginx
+- name: Enable CI virtual host
+  ansible.builtin.file:
+    src: /etc/nginx/sites-available/devops-ci-app
+    dest: /etc/nginx/sites-enabled/devops-ci-app
+    state: link
+  notify: Reload nginx
+- name: Validate nginx configuration
+  ansible.builtin.command: nginx -t
+  changed_when: false
+- name: Keep nginx running
+  ansible.builtin.service:
+    name: nginx
+    state: started
+    enabled: true

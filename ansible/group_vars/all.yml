@@ -1,0 +1,5 @@
+app_image: ghcr.io/man1kss/devops-ci-app
+app_tag: "b300f0375655959f5cc9ee46955ee53c4b793460"
+app_container_name: devops-ci-app
+app_host_port: 5001
+app_internal_port: 5000

@@ -1,0 +1,9 @@
+---
+- name: Deploy reviewed service
+  hosts: vm
+  become: true
+  gather_facts: false
+  roles:
+    - ssh
+    - nginx
+    - app

@@ -1,0 +1,15 @@
+---
+- name: Verify the SSH policy before release
+  ansible.builtin.command: /usr/sbin/sshd -T
+  register: policy
+  changed_when: false
+  failed_when: >
+    policy.rc != 0 or
+    'passwordauthentication no' not in policy.stdout_lines or
+    'permitrootlogin no' not in policy.stdout_lines or
+    'port 2222' not in policy.stdout_lines
+- name: Keep SSH running
+  ansible.builtin.service:
+    name: ssh
+    state: started
+    enabled: true
